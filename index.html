@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor - 21 Anos</title>
+    <link rel="icon" type="image/png" href="imagens/icone.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --blue-deep: #0f172a;
+            --blue-mid: #1e3a8a;
+            --blue-light: #3b82f6;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid), var(--blue-light));
+            background-attachment: fixed;
+            color: white;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        #particles-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+
+        .heart {
+            position: absolute; color: rgba(255, 255, 255, 0.4);
+            animation: float 8s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh); opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        section {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 20px;
+            position: relative; z-index: 1;
+            box-sizing: border-box;
+        }
+
+        .hidden { display: none !important; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px; border-radius: 20px;
+            max-width: 500px; width: 100%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            box-sizing: border-box;
+        }
+
+        .timer-box {
+            margin: 15px 0; padding: 10px;
+            background: rgba(0,0,0,0.2); border-radius: 10px;
+        }
+
+        .timer-text {
+            font-size: 1.1rem; color: #93c5fd; font-weight: bold;
+        }
+
+        /* Botão de Música Flutuante */
+        #music-btn {
+            position: fixed; top: 20px; right: 20px; z-index: 100;
+            background: rgba(255, 255, 255, 0.2); border: 1px solid white;
+            color: white; padding: 10px 15px; border-radius: 50px;
+            cursor: pointer; backdrop-filter: blur(5px); transition: 0.3s;
+        }
+        #music-btn:hover { background: white; color: var(--blue-mid); }
+
+        /* Carrossel Responsivo e com Setas */
+        .carousel-wrapper {
+            position: relative; max-width: 280px; width: 100%; margin: 20px auto;
+        }
+
+        .carousel-container {
+            width: 100%; aspect-ratio: 3/4; overflow: hidden;
+            border-radius: 15px; border: 3px solid white; 
+        }
+
+        .carousel-track { 
+            display: flex; height: 100%;
+            transition: transform 0.5s ease-in-out; 
+        }
+        
+        .carousel-track img { 
+            min-width: 100%; height: 100%; object-fit: cover; 
+        }
+
+        .carousel-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.5); color: white; border: none;
+            width: 35px; height: 35px; border-radius: 50%;
+            cursor: pointer; font-size: 1.2rem; display: flex;
+            align-items: center; justify-content: center; z-index: 10;
+        }
+        .carousel-arrow:hover { background: rgba(255,255,255,0.8); color: black; }
+        .arrow-left { left: -15px; }
+        .arrow-right { right: -15px; }
+
+        .btn-next, .quiz-btn {
+            background: #60a5fa; color: white; border: none;
+            padding: 12px 30px; border-radius: 25px;
+            cursor: pointer; font-weight: bold; margin-top: 20px;
+            transition: 0.3s; width: 100%; max-width: 250px;
+        }
+
+        .quiz-btn { width: 100%; margin-top: 10px; background: rgba(255,255,255,0.1); border: 1px solid white; }
+        .quiz-btn:hover { background: white; color: var(--blue-mid); }
+
+        /* Responsividade para celulares pequenos */
+        @media (max-width: 400px) {
+            .glass-card { padding: 20px; }
+            h1 { font-size: 1.5rem; }
+            .timer-text { font-size: 0.95rem; }
+            .carousel-wrapper { max-width: 240px; }
+            #music-btn { padding: 8px 12px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="imagens/musica.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-btn" onclick="toggleMusic()">🎵 Play Música</button>
+
+    <div id="particles-container"></div>
+
+    <section id="home">
+        <div class="glass-card animate__animated animate__fadeIn">
+            <h1>Feliz Aniversário, Momor</h1>
+            <div class="timer-box">
+                <p>Você brilha há:</p>
+                <div id="birth-timer" class="timer-text">Carregando tempo...</div>
+            </div>
+            <div class="timer-box">
+                <p>Estamos juntos há:</p>
+                <div id="love-timer" class="timer-text">Carregando tempo...</div>
+            </div>
+            <button class="btn-next" onclick="changePage('gallery')">Nossas Fotinhas →</button>
+        </div>
+    </section>
+
+    <section id="gallery" class="hidden">
+        <div class="glass-card">
+            <h2>Nossa História</h2>
+            <div class="carousel-wrapper">
+                <button class="carousel-arrow arrow-left" onclick="moveSlide(-1)">&#10094;</button>
+                <div class="carousel-container">
+                    <div class="carousel-track" id="track">
+                        <img src="imagens/carrossel (1).jpeg">
+                        <img src="imagens/carrossel (2).jpeg">
+                        <img src="imagens/carrossel (3).jpeg">
+                        <img src="imagens/carrossel (4).jpeg">
+                        <img src="imagens/carrossel (5).jpeg">
+                        <img src="imagens/carrossel (6).jpeg">  
+                        <img src="imagens/carrossel (8).jpeg">
+                        <img src="imagens/carrossel (9).jpeg">
+                        <img src="imagens/carrossel (10).jpeg">
+                        <img src="imagens/carrossel (11).jpeg">
+                        <img src="imagens/carrossel (13).jpeg">
+                        <img src="imagens/carrossel (14).jpeg">
+                        <img src="imagens/carrossel (15).jpeg">
+
+                </div>
+                <button class="carousel-arrow arrow-right" onclick="moveSlide(1)">&#10095;</button>
+            </div>
+            <button class="btn-next" onclick="changePage('quiz')">Desafio do Amor →</button>
+        </div>
+    </section>
+
+    <section id="quiz" class="hidden">
+        <div class="glass-card">
+            <h2 id="quiz-question">Preparada para o Quiz?</h2>
+            <div id="quiz-options"></div>
+            <button id="btn-start-quiz" class="btn-next" onclick="initQuiz()">Começar!</button>
+        </div>
+    </section>
+
+    <section id="final" class="hidden">
+        <div class="glass-card">
+            <h1>Feliz Aniversário, Momor! ❤️</h1>
+            <p id="typewriter-text" style="margin-top:20px; line-height:1.5;"></p>
+            <p style="margin-top:20px; font-weight:bold;">Com amor, Seu momor</p>
+        </div>
+    </section>
+
+    <script>
+        // --- CONFIGURAÇÃO DE DATAS ---
+        const bDay = new Date("2005-03-28T00:00:00");
+        const lDay = new Date("2024-01-19T00:00:00");
+
+        // --- SISTEMA DE CONTADOR ---
+        function updateTimers() {
+            const now = new Date();
+            
+            function calc(start) {
+                let anos = now.getFullYear() - start.getFullYear();
+                let meses = now.getMonth() - start.getMonth();
+                let dias = now.getDate() - start.getDate();
+
+                if (dias < 0) {
+                    meses--;
+                    dias += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+                }
+                if (meses < 0) {
+                    anos--;
+                    meses += 12;
+                }
+
+                const horas = now.getHours();
+                const mins = now.getMinutes();
+                const segs = now.getSeconds();
+
+                return `${anos}a, ${meses}m, ${dias}d, ${horas}h ${mins}m ${segs}s`;
+            }
+
+            document.getElementById('birth-timer').innerHTML = calc(bDay);
+            document.getElementById('love-timer').innerHTML = calc(lDay);
+        }
+
+        // --- MÚSICA DE FUNDO ---
+        let isPlaying = false;
+        function toggleMusic() {
+            const audio = document.getElementById("bg-music");
+            const btn = document.getElementById("music-btn");
+            if(isPlaying) {
+                audio.pause();
+                btn.innerHTML = "🎵 Musiquinha";
+            } else {
+                audio.play().catch(() => alert("Por favor, clique em OK para permitir a música!"));
+                btn.innerHTML = "⏸️ Pausar";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // --- NAVEGAÇÃO ---
+        function changePage(targetId) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById(targetId);
+            target.classList.remove('hidden');
+            target.classList.add('animate__animated', 'animate__fadeIn');
+            
+            if(targetId === 'final') startTypewriter();
+        }
+
+        // --- CARROSSEL INTERATIVO ---
+        let currentSlide = 0;
+        function moveSlide(direction) {
+            const track = document.getElementById('track');
+            const slides = track.querySelectorAll('img');
+            const totalSlides = slides.length;
+
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        // --- QUIZ ---
+        const questions = [
+            { q: "Qual a data do nosso primeiro dia juntos como casal?", opt: ["19/01", "20/01", "25/01"], cor: 0 },
+            { q: "O que eu mais amo em você?", opt: ["Seu sorriso", "Seu abraço", "Tudo em você"], cor: 2 },
+            { q: "Qual filme mais marcante quando assistimos juntos?", opt: ["Coraline", "Noiva cadaver", "Shrek" ,"Gente Grande" ], cor: 1 },
+            { q: "Qual mania sua eu mais gosto?", opt: ["Sorrisinho com cantinhos", "Dancinhas animadas", "Falar em 3ª pessoa" ,"Todos seus detalhes" ], cor: 3 },
+        ];
+        let qIndex = 0;
+
+        function initQuiz() {
+            document.getElementById('btn-start-quiz').style.display = 'none';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const qTitle = document.getElementById('quiz-question');
+            const qOpts = document.getElementById('quiz-options');
+            
+            if(qIndex >= questions.length) {
+                qTitle.innerText = "Você acertou tudo! ❤️";
+                qOpts.innerHTML = `<button class="btn-next" onclick="changePage('final')">Ver Mensagem Final</button>`;
+                return;
+            }
+
+            const data = questions[qIndex];
+            qTitle.innerText = data.q;
+            qOpts.innerHTML = "";
+            
+            data.opt.forEach((o, i) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-btn animate__animated animate__fadeInUp";
+                btn.innerText = o;
+                btn.onclick = () => {
+                    if(i === data.cor) { qIndex++; showQuestion(); }
+                    else { alert("Hmm, não é essa... Tente de novo! 😉"); }
+                };
+                qOpts.appendChild(btn);
+            });
+        }
+
+        // --- MENSAGEM FINAL ---
+        function startTypewriter() {
+            const text = "Parabéns pelos seus 21 anos, meu bem! essa era uma surpresinha para mostrar que cada segundo ao seu lado contou. Te amo muito!";
+            let i = 0;
+            const dest = document.getElementById('typewriter-text');
+            dest.innerHTML = "";
+            function type() {
+                if (i < text.length) {
+                    dest.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            type();
+        }
+
+        // --- CORAÇÕES FLUTUANTES ---
+        setInterval(() => {
+            const container = document.getElementById('particles-container');
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            container.appendChild(h);
+            setTimeout(() => h.remove(), 8000);
+        }, 500);
+
+        // INICIALIZAÇÃO
+        window.onload = () => {
+            setInterval(updateTimers, 1000);
+            updateTimers(); 
+        };
+    </script>
+</body>
+</html>
